@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Times New Roman",serif;background:#f5f1e6;color:#492a1f;overflow:hidden}
+body.open{overflow:auto}
+.wrap{max-width:430px;margin:0 auto;position:relative;background:#fff}
+section{min-height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px}
+video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+img.bg-png{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.content{position:relative;z-index:2;width:100%}
+.btn{display:inline-block;background:transparent;border:1px solid #bcb686;color:#bcb686;font-family:"Times New Roman",serif;padding:10px 28px;cursor:pointer;text-decoration:none;letter-spacing:2px;margin-top:20px}
+.btn:hover{background:#bcb686;color:#fff}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+h1.script{font-size:56px;color:#492a1f;line-height:1.1}
+.gold{color:#9e955d}
+#cover{position:fixed;inset:0;z-index:99;max-width:430px;margin:0 auto;transition:transform 1s ease,opacity 1s}
+#cover.hide{transform:translateY(-100%);opacity:0;pointer-events:none}
+.count{display:flex;gap:10px;justify-content:center;margin:24px 0;color:#492a1f}
+.count div{border:1px solid #bcb686;padding:12px 8px;min-width:64px;background:rgba(255,255,255,.6)}
+.count b{font-size:28px;display:block}
+.count span{font-size:12px;letter-spacing:1px}
+.story{background:#a8ad8a;padding:60px 0}
+.panel{background:#fdfaf2 url('renda.png') center/cover;width:92%;margin:0 auto;padding:50px 18px 70px;border-radius:0 0 120px 120px;position:relative;z-index:2}
+.timeline{position:relative;margin-top:40px}
+.timeline svg{position:absolute;left:50%;top:0;transform:translateX(-50%);height:100%}
+.card{width:44%;background:rgba(255,255,255,.92);border:1px solid #bcb686;border-radius:16px;padding:16px 12px;margin-bottom:70px;opacity:0;transition:1s;position:relative;z-index:2}
+.card.left{margin-right:auto;transform:translateX(-30px)}
+.card.right{margin-left:auto;transform:translateX(30px)}
+.card.show{opacity:1;transform:none}
+.card h3{font-family:"Great Vibes",cursive;font-size:30px;color:#492a1f}
+.card small{color:#7a7d5a;letter-spacing:1px}
+.card p{color:#9e955d;font-size:15px;margin-top:8px;line-height:1.5}
+.pin{position:absolute;top:-14px;font-size:20px}
+.left .pin{right:-34px}.right .pin{left:-34px}
+#heart{position:absolute;left:50%;transform:translate(-50%,-50%);font-size:24px;z-index:3}
+.box{display:none;border:1px solid #bcb686;padding:20px;margin-top:16px;color:#9e955d;line-height:1.7;background:rgba(255,255,255,.9)}
+.pulse{animation:pulse 1.2s infinite;font-size:42px}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.input{width:100%;padding:12px;margin:8px 0 18px;border:1px solid #bcb686;font-family:"Times New Roman",serif;color:#492a1f;background:#fff}
+#btnMusik{position:fixed;bottom:20px;right:20px;z-index:999;width:50px;height:50px;border-radius:50%;background:#bcb686;color:#fffdf5;border:1px solid #bcb686;font-size:22px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+#btnMusik.mati{opacity:.6;filter:grayscale(1)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<audio id="musik" loop>
+  <source src="1.mp3" type="audio/mpeg">
+</audio>
+<button id="btnMusik" onclick="toggleMusik()">🎵</button>
+
+<!-- 1 COVER -->
+<section id="cover">
+<video class="bg" autoplay muted loop playsinline src="1.MP4"></video>
+<div class="content">
+<p style="color:#bcb686;letter-spacing:30px"></p>
+<h1 class="script" style="color:#bcb686;margin:16px 0"> </h1>
+<p style="color:#bcb686"><br><span id="tamuCover"></span></p>
+<button class="btn" onclick="openInvite()" style="margin-top:250px;margin-left:40px"> OPEN</button>
+</div>
+</section>
+
+<!-- 2 -->
+<section><video class="bg" autoplay muted loop playsinline src="2.MP4"></video></section>
+
+<!-- 3 -->
+<section><video class="bg" autoplay muted loop playsinline src="3.MP4"></video></section>
+
+<!-- 4 SAVE THE DATE -->
+<section>
+<img class="bg-png" src="4.PNG" alt="">
+<div class="content">
+<h1 class="script">Save The Date</h1>
+<div class="count">
+<div><b id="d">0</b><span>HARI</span></div>
+<div><b id="h">0</b><span>JAM</span></div>
+<div><b id="m">0</b><span>MENIT</span></div>
+<div><b id="s">0</b><span>DETIK</span></div>
+</div>
+<p class="gold" style="line-height:1.8;font-size:18px">
+Akad &amp; Resepsi<br>
+Minggu , 28 Agustus 2028<br>
+Di Tempat "..."<br>
+Jl. Lily Indah No. 45, RT 004/RW 008, Kel. Sukamaju, Kec. Cilandak, Kota Jakarta Selatan, DKI Jakarta
+</p>
+<a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jl.+Lily+Indah+No.+45+Cilandak+Jakarta+Selatan">LIHAT PETA</a>
+</div>
+</section>
+
+<!-- 5 LOVE STORY -->
+<section class="story">
+<img class="bg-png" src="4.PNG" alt="">
+<div class="panel">
+<h1 class="script">Love Story</h1>
+<div class="timeline" id="timeline">
+<svg width="40" height="900" viewBox="0 0 40 900" preserveAspectRatio="none">
+<path d="M20 0 L20 900" stroke="#d8d2b8" stroke-width="3" stroke-dasharray="8 8" fill="none"/>
+<path id="path" d="M20 0 L20 900" stroke="#8a7a5a" stroke-width="3" stroke-dasharray="8 8" fill="none"/>
+</svg>
+<div id="heart">🩷</div>
+<div class="card left"><span class="pin">🩷</span><h3>Awal Bertemu</h3><small>[TAHUN]</small><p>Cerita singkat awal bertemu 2-3 kalimat di sini.</p></div>
+<div class="card right"><span class="pin">🩷</span><h3>Relationship</h3><small>[TANGGAL]</small><p>Cerita singkat mulai dekat 2-3 kalimat di sini.</p></div>
+<div class="card left"><span class="pin">🩷</span><h3>Komitmen</h3><small>28 AGUSTUS 2028</small><p>Cerita singkat komitmen menuju pernikahan di sini.</p></div>
+<div style="text-align:center;position:relative;z-index:2">
+<div class="pulse">🩷</div>
+<p class="script" style="font-size:34px;color:#492a1f">Menuju Hari Bahagia Kami</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 6 WEDDING GIFT -->
+<section>
+<img class="bg-png" src="4.PNG" alt="">
+<div class="content">
+<h1 class="script">Wedding Gift</h1>
+<p class="gold" style="line-height:1.8;margin-top:20px">Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun, jika memberi adalah ungkapan tanda kasih, Anda dapat memberi kado secara cashless melalui tautan atau nomor rekening di bawah ini.</p>
+<button class="btn" onclick="toggleBox('amplop')">AMPLOP DIGITAL</button>
+<div class="box" id="amplop">
+<p>Mempelai Wanita<br><b id="rek1">1234567890</b> a.n. Nama</p>
+<button class="btn" onclick="copyText('rek1')">SALIN</button>
+<p style="margin-top:20px">Mempelai Pria<br><b id="rek2">0987654321</b> a.n. Nama</p>
+<button class="btn" onclick="copyText('rek2')">SALIN</button>
+</div>
+<br>
+<button class="btn" onclick="toggleBox('kado')">KADO SPECIAL</button>
+<div class="box" id="kado">
+<p id="alamat">Jl. Lily Indah No. 45, RT 004/RW 008, Kel. Sukamaju, Kec. Cilandak, Kota Jakarta Selatan, DKI Jakarta</p>
+<button class="btn" onclick="copyText('alamat')">SALIN ALAMAT</button>
+</div>
+</div>
+</section>
+
+<!-- 7 RSVP -->
+<section>
+<img class="bg-png" src="4.PNG" alt="">
+<div class="content" style="background:rgba(255,255,255,.9);padding:30px 20px">
+<h1 class="script" style="font-size:42px">Do'a Untuk Pengantin</h1>
+<p class="gold" style="line-height:1.8;margin-top:16px">"Semoga Allah memberkahimu di waktu bahagia dan memberkahimu di waktu susah, dan mengumpulkan kalian berdua dalam kebaikan"<br>[HR. Abu Daud]</p>
+<button class="btn" onclick="toggleBox('formRsvp')">KONFIRMASI &amp; KIRIM UCAPAN</button>
+
+<form id="formRsvp" class="box" style="text-align:left" onsubmit="kirimRsvp(event)">
+<label class="gold">Nama Lengkap</label>
+<input id="namaTamu" class="input" type="text" placeholder="Nama lengkap" required>
+<label class="gold">Status Kehadiran</label>
+<div style="margin:10px 0 18px;color:#492a1f;line-height:2">
+<label><input type="radio" name="status" value="Hadir" onchange="cekStatus()" required> Hadir</label><br>
+<label><input type="radio" name="status" value="Tidak Hadir" onchange="cekStatus()"> Tidak Hadir</label><br>
+<label><input type="radio" name="status" value="Masih Ragu" onchange="cekStatus()"> Masih Ragu</label>
+</div>
+<div id="wrapJumlah" style="display:none">
+<label class="gold">Jumlah Tamu</label>
+<select id="jumlahTamu" class="input">
+<option value="1">1 Orang</option>
+<option value="2">2 Orang</option>
+</select>
+</div>
+<label class="gold">Ucapan &amp; Doa</label>
+<textarea id="ucapan" class="input" rows="4" placeholder="Tulis ucapan & doa untuk kedua mempelai..." required style="resize:vertical"></textarea>
+<button type="submit" class="btn" style="width:100%">KIRIM</button>
+</form>
+
+<div id="listUcapan" style="margin-top:24px;text-align:left"></div>
+</div>
+</section>
+
+</div>
+<script>
+let musikNyala=false;
+function toggleMusik(){
+const musik=document.getElementById('musik');
+const btn=document.getElementById('btnMusik');
+if(musikNyala){musik.pause();btn.classList.add('mati');musikNyala=false}
+else{musik.play().catch(()=>{});btn.classList.remove('mati');musikNyala=true}
+}
+function openInvite(){
+document.getElementById('cover').classList.add('hide');
+document.body.classList.add('open');
+window.scrollTo(0,0);
+document.querySelectorAll('video').forEach(v=>v.play().catch(()=>{}));
+toggleMusik();
+}
+const target=new Date('2028-08-28T08:00:00');
+setInterval(()=>{
+let diff=Math.max(0,target-new Date());
+d.textContent=Math.floor(diff/864e5);
+h.textContent=Math.floor(diff/36e5)%24;
+m.textContent=Math.floor(diff/6e4)%60;
+s.textContent=Math.floor(diff/1e3)%60;
+},1000);
+function toggleBox(id){
+let el=document.getElementById(id);
+el.style.display=el.style.display==='block'?'none':'block';
+}
+function copyText(id){
+navigator.clipboard.writeText(document.getElementById(id).innerText);
+alert('Berhasil disalin');
+}
+const path=document.getElementById('path'),heart=document.getElementById('heart'),tl=document.getElementById('timeline');
+function onScroll(){
+let r=tl.getBoundingClientRect();
+let progress=Math.min(1,Math.max(0,(innerHeight*.7-r.top)/r.height));
+path.style.clipPath=`inset(0 0 ${(1-progress)*100}% 0)`;
+heart.style.top=(progress*100)+'%';
+document.querySelectorAll('.card').forEach((c,i)=>{
+if(progress>(i*.28)+.08)c.classList.add('show');
+});
+}
+addEventListener('scroll',onScroll);onScroll();
+const params=new URLSearchParams(window.location.search);
+const namaDariUrl=params.get('to')||params.get('nama');
+if(namaDariUrl){
+document.getElementById('namaTamu').value=namaDariUrl;
+document.getElementById('tamuCover').textContent=namaDariUrl;
+}
+function cekStatus(){
+const status=document.querySelector('input[name="status"]:checked').value;
+document.getElementById('wrapJumlah').style.display=status==='Hadir'?'block':'none';
+}
+function kirimRsvp(e){
+e.preventDefault();
+const nama=document.getElementById('namaTamu').value.trim();
+const status=document.querySelector('input[name="status"]:checked').value;
+const jumlah=status==='Hadir'?document.getElementById('jumlahTamu').value:'-';
+const ucapan=document.getElementById('ucapan').value.trim();
+const data=JSON.parse(localStorage.getItem('rsvp')||'[]');
+data.unshift({nama,status,jumlah,ucapan});
+localStorage.setItem('rsvp',JSON.stringify(data));
+tampilUcapan();
+e.target.reset();
+if(namaDariUrl)document.getElementById('namaTamu').value=namaDariUrl;
+document.getElementById('wrapJumlah').style.display='none';
+alert('Terima kasih, konfirmasi & ucapan berhasil dikirim');
+}
+function tampilUcapan(){
+const data=JSON.parse(localStorage.getItem('rsvp')||'[]');
+document.getElementById('listUcapan').innerHTML=data.map(d=>`
+<div style="border:1px solid #bcb686;padding:14px;margin-bottom:12px;background:#fff">
+<b style="color:#492a1f">${d.nama}</b>
+<span style="color:#bcb686;font-size:13px"> • ${d.status}${d.jumlah!=='-'?' • '+d.jumlah+' Orang':''}</span>
+<p style="color:#9e955d;margin-top:6px;line-height:1.6">${d.ucapan}</p>
+</div>`).join('');
+}
+tampilUcapan();
+</script>
+</body>
+</html>
